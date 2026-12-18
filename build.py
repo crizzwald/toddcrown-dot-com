@@ -399,10 +399,26 @@ def build_index():
     write("index.html", page(SITE_NAME, body, 0))
 
 
+def jpeg_size(path: Path) -> tuple[int, int]:
+    """Width and height of a JPEG, read from its header (no image libraries needed)."""
+    data = path.read_bytes()
+    i = 2
+    while i < len(data):
+        marker, length = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + length
+    raise ValueError(f"no size found in {path}")
+
+
 def build_app(a: dict):
-    shots = "".join(
-        f'<img src="../../assets/img/apps/{a["slug"]}/shot-{i}.jpg" alt="{escape(a["name"])} screenshot {i}" loading="lazy">'
-        for i in range(1, a["shots"] + 1))
+    # Width/height let the browser lay out the scrolling strip before the lazy images load.
+    # Without them Safari's scroll snapping drifts and the strip opens partway through.
+    def shot(i: int) -> str:
+        w, h = jpeg_size(ROOT / f"assets/img/apps/{a['slug']}/shot-{i}.jpg")
+        return (f'<img src="../../assets/img/apps/{a["slug"]}/shot-{i}.jpg" alt="{escape(a["name"])} screenshot {i}"'
+                f' width="{w}" height="{h}" loading="lazy">')
+    shots = "".join(shot(i) for i in range(1, a["shots"] + 1))
     feats = "".join(f"<li><strong>{escape(t)}</strong> {escape(d)}</li>" for t, d in a["features"])
     note = f'<p class="fine">{escape(a["note"])}</p>' if a.get("note") else ""
     website = (f'<a href="{a["website"]}">{escape(a["website"].split("//")[-1])}</a> · '
