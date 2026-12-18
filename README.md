@@ -23,6 +23,7 @@ git commit -am "Update site" && git push
 
 | App | Support / Marketing URL | Privacy Policy URL |
 |---|---|---|
+| Geometry Overload | `/apps/geometry-overload/` | `/apps/geometry-overload/privacy/` |
 | Tacklerow | `/apps/tacklerow/` | `https://tacklerow.com/privacy` (external) |
 | Topside | `/apps/topside/` | `/apps/topside/privacy/` |
 | Infinite Spartan Stats | `/apps/infinite-spartan-stats/` | `/apps/infinite-spartan-stats/privacy/` |

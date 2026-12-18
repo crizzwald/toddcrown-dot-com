@@ -29,6 +29,69 @@ POLICY_DATE = "November 20, 2026"
 
 APPS = [
     {
+        "slug": "geometry-overload",
+        "name": "Geometry Overload",
+        "policy_date": "December 18, 2026",
+        "subtitle": "Neon laser arcade with giant bosses",
+        "accent": "#2EE65A",
+        "status": "Coming soon",
+        "shots": 6,
+        "landscape": True,
+        "summary": "Hold a red laser on the left and a green laser on the right, and slice every orb that matches "
+                   "its color. Build turret defenses, hit OVERLOAD, and take down giant geometric bosses.",
+        "features": [
+            ("Slice by color", "Red lasers slice red orbs, green lasers slice green orbs, and sliding them "
+                               "together makes a yellow laser for yellow orbs. Chain slices for combos up to ×5."),
+            ("Hit OVERLOAD", "Fill the meter and tap it to set the screen off: rainbow lasers and points pouring in."),
+            ("Build your defenses", "Place turrets on the pads and they fire homing missiles at the orbs closest "
+                                    "to getting away, from Single up to Quad."),
+            ("Special turrets", "Boss Buster, Flak, Tesla, Mortar, and Cryo, each with its own trick."),
+            ("Fire lasers and ice orbs", "Tap the fire orb to melt everything in your path. Let an ice orb past "
+                                         "and your turrets freeze."),
+            ("Giant bosses", "A Triangle, a Square, a Pentagon, and bigger shapes after that. Every boss you beat "
+                             "drops a turret."),
+            ("Shop, packs, and trophies", "Earn coins every run, grab turret packs, and unlock trophies for big "
+                                          "combos and flawless boss fights."),
+        ],
+        "children": "The game itself doesn't collect personal information from anyone, including children under "
+                    "13. Ad data is collected by Google as described above, and the game asks Google for ads "
+                    "suitable for all ages.",
+        "privacy": [
+            ("The short version", [
+                "Geometry Overload doesn't have accounts and has no analytics or servers of its own. Your game "
+                "progress stays on your device. The game shows optional video ads through Google AdMob, and "
+                "Google collects some data to serve them, as described below.",
+            ]),
+            ("Ads", [
+                "Ads are optional rewarded videos: you choose to watch one, for example to get a heart back and "
+                "keep playing. They're provided by Google AdMob.",
+                "To show ads, Google's AdMob SDK in the app may collect your device's IP address, a device and "
+                "app identifier, general information about your device, and how you interact with ads. Google "
+                "uses this to deliver ads, measure them, and prevent fraud, under the Google Privacy Policy "
+                "(policies.google.com/privacy).",
+                "iOS asks whether the app may track you. If you allow it, Google may use your device's "
+                "advertising identifier to show ads based on your interests. If you don't, ads aren't "
+                "personalized with that identifier. You can change this any time in Settings > Privacy & "
+                "Security > Tracking. If you're in the European Economic Area, the UK, or Switzerland, the app "
+                "asks for your consent first using Google's consent form.",
+                "The game asks AdMob for ads suitable for all ages.",
+            ]),
+            ("Data stored on your device", [
+                "Your coins, best score, turrets, trophies, and settings are saved on your device only. They "
+                "aren't synced or sent anywhere. Deleting the app removes them.",
+            ]),
+            ("Purchases", [
+                "Coin packs are optional in-app purchases handled entirely by Apple. We never receive your "
+                "payment information.",
+            ]),
+            ("Notifications", [
+                "The game may ask to send you notifications. If you allow it, iOS gives the app a notification "
+                "token, which is kept on your device and isn't sent to any server. You can turn notifications "
+                "off in the game's settings or in the Settings app at any time.",
+            ]),
+        ],
+    },
+    {
         "slug": "tacklerow",
         "name": "Tacklerow",
         "subtitle": "Handmade fishing lures from US makers",
@@ -353,7 +416,7 @@ def build_app(a: dict):
     <p>{store_button(a, 2)}</p>
   </div>
 </section>
-<section class="shots">{shots}</section>
+<section class="shots{" wide" if a.get("landscape") else ""}">{shots}</section>
 <section class="prose">
   <h2>Features</h2>
   <ul class="features">{feats}</ul>
@@ -375,7 +438,7 @@ def build_privacy(a: dict):
   <p class="muted">Last updated {a.get('policy_date', POLICY_DATE)}</p>
   {sections}
   <h2>Children</h2>
-  <p>The app doesn't knowingly collect any information from anyone, including children under 13.</p>
+  <p>{escape(a.get("children", "The app doesn't knowingly collect any information from anyone, including children under 13."))}</p>
   <h2>Changes</h2>
   <p>If this policy changes, the updated version will be posted on this page with a new date.</p>
   <h2>Contact</h2>

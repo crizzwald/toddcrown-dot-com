@@ -60,6 +60,7 @@ h3 { font-size: 22px; margin-bottom: 2px; }
 
 .shots { display: flex; gap: 16px; overflow-x: auto; padding: 8px 0 18px; scroll-snap-type: x mandatory; }
 .shots img { height: 520px; max-height: 70vh; width: auto; border-radius: 18px; scroll-snap-align: start; border: 1px solid var(--line); }
+.shots.wide img { height: 330px; border-radius: 14px; }
 
 .prose { max-width: 720px; padding-bottom: 60px; }
 .features { padding-left: 20px; }
@@ -81,5 +82,6 @@ h3 { font-size: 22px; margin-bottom: 2px; }
   .app-hero, .about { flex-direction: column; gap: 20px; padding-top: 28px; }
   .icon.big { width: 96px; height: 96px; }
   .shots img { height: 420px; }
+  .shots.wide img { height: 200px; }
   .lead { font-size: 18px; }
 }
