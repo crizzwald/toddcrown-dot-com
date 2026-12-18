@@ -85,11 +85,6 @@ APPS = [
                 "Coin packs are optional in-app purchases handled entirely by Apple. We never receive your "
                 "payment information.",
             ]),
-            ("Notifications", [
-                "The game may ask to send you notifications. If you allow it, iOS gives the app a notification "
-                "token, which is kept on your device and isn't sent to any server. You can turn notifications "
-                "off in the game's settings or in the Settings app at any time.",
-            ]),
         ],
     },
     {
