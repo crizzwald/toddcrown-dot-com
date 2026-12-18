@@ -37,11 +37,12 @@ APPS = [
         "status": "Coming soon",
         "shots": 6,
         "landscape": True,
-        "summary": "Hold a red laser on the left and a green laser on the right, and slice every orb that matches "
-                   "its color. Build turret defenses, hit OVERLOAD, and take down giant geometric bosses.",
+        "summary": "Hold a laser on each side of the screen and slice every orb that matches its color, as the "
+                   "colors keep changing. Build turret defenses, hit OVERLOAD, and take down giant geometric bosses.",
         "features": [
-            ("Slice by color", "Red lasers slice red orbs, green lasers slice green orbs, and sliding them "
-                               "together makes a yellow laser for yellow orbs. Chain slices for combos up to ×5."),
+            ("Slice by color", "Match each orb to the laser of the same color, and slide your lasers together "
+                               "to mix them. Red and green make yellow, until the Spectrum Shift changes your "
+                               "colors: magenta, cyan, and later, pure white light. Chain slices for combos up to ×5."),
             ("Hit OVERLOAD", "Fill the meter and tap it to set the screen off: rainbow lasers and points pouring in."),
             ("Build your defenses", "Place turrets on the pads and they fire homing missiles at the orbs closest "
                                     "to getting away, from Single up to Quad."),
