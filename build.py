@@ -32,7 +32,7 @@ APPS = [
         "slug": "geometry-overload",
         "name": "Geometry Overload",
         "policy_date": "December 18, 2026",
-        "subtitle": "Neon laser arcade with giant bosses",
+        "subtitle": "Two lasers. Zero mercy.",
         "accent": "#2EE65A",
         "status": "Coming soon",
         "shots": 6,
