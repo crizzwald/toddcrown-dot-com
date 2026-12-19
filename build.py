@@ -35,8 +35,9 @@ APPS = [
         "subtitle": "Two lasers. Zero mercy.",
         "accent": "#2EE65A",
         "status": "Coming soon",
-        "shots": 6,
+        "shots": 8,
         "landscape": True,
+        "video": "geometry-overload",
         "summary": "Hold a laser on each side of the screen and slice every orb that matches its color, as the "
                    "colors keep changing. Build turret defenses, hit OVERLOAD, and take down giant geometric bosses.",
         "features": [
@@ -414,6 +415,11 @@ def build_app(a: dict):
         return (f'<img src="../../assets/img/apps/{a["slug"]}/shot-{i}.jpg" alt="{escape(a["name"])} screenshot {i}"'
                 f' width="{w}" height="{h}" loading="lazy">')
     shots = "".join(shot(i) for i in range(1, a["shots"] + 1))
+    video = ""
+    if a.get("video"):
+        v = f"../../assets/video/{a['video']}"
+        video = (f'\n<section class="video"><video controls playsinline preload="none" poster="{v}.jpg"'
+                 f' width="1280" height="590"><source src="{v}.mp4" type="video/mp4"></video></section>')
     feats = "".join(f"<li><strong>{escape(t)}</strong> {escape(d)}</li>" for t, d in a["features"])
     note = f'<p class="fine">{escape(a["note"])}</p>' if a.get("note") else ""
     website = (f'<a href="{a["website"]}">{escape(a["website"].split("//")[-1])}</a> · '
@@ -428,7 +434,7 @@ def build_app(a: dict):
     <p>{store_button(a, 2)}</p>
   </div>
 </section>
-<section class="shots{" wide" if a.get("landscape") else ""}">{shots}</section>
+{video}<section class="shots{" wide" if a.get("landscape") else ""}">{shots}</section>
 <section class="prose">
   <h2>Features</h2>
   <ul class="features">{feats}</ul>

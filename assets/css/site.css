@@ -58,6 +58,9 @@ h3 { font-size: 22px; margin-bottom: 2px; }
 .button:hover { text-decoration: none; filter: brightness(1.08); }
 .button.disabled { background: var(--line); color: var(--muted); }
 
+.video { padding: 8px 0 12px; }
+.video video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+
 .shots { display: flex; gap: 16px; overflow-x: auto; padding: 8px 0 18px; scroll-snap-type: x mandatory; }
 .shots img { height: 520px; max-height: 70vh; width: auto; border-radius: 18px; scroll-snap-align: start; border: 1px solid var(--line); }
 .shots.wide img { height: 330px; border-radius: 14px; }
