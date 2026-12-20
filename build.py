@@ -34,7 +34,7 @@ APPS = [
         "policy_date": "December 18, 2026",
         "subtitle": "Two lasers. Zero mercy.",
         "accent": "#2EE65A",
-        "status": "Coming soon",
+        "store": "https://apps.apple.com/us/app/geometry-overload/id6848380288",
         "shots": 8,
         "landscape": True,
         "video": "geometry-overload",
